@@ -1,0 +1,7 @@
+{
+  "name": "AppTeddysOnline",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
