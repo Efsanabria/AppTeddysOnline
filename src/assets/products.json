@@ -1,0 +1,5 @@
+[
+{ "id": 1, "nombre": "Osito de peluche", "precio": 60000 },
+{ "id": 2, "nombre": "Camiseta Teddy's", "precio": 45000 },
+{ "id": 3, "nombre": "Mug Teddy's", "precio": 20000 }
+]

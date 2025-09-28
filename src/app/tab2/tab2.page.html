@@ -1,17 +1,28 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Productos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="ngOnInit();$event.target.complete()">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-list *ngIf="!cargando; else skel">
+    <ion-item *ngFor="let p of productos">
+      <ion-label>
+        <h2>{{ p.nombre }}</h2>
+        <p>{{ p.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</p>
+      </ion-label>
+      <ion-button slot="end" (click)="add(p)">Agregar</ion-button>
+      </ion-item>
+      </ion-list>
+      <ng-template #skel>
+        <ion-list>
+          <ion-item *ngFor="let s of [1,2,3]">
+            <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+          </ion-item>
+        </ion-list>
+      </ng-template>
 </ion-content>

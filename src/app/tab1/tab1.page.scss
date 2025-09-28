@@ -1,0 +1,15 @@
+.login-container {
+  margin-top: 50px;
+}
+
+.img-container {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  margin-top: 40px;        /* separación desde el header */
+  margin-bottom: 40px;     /* espacio hacia el login */
+}
+
+.img-container img {
+  width: 200px;   /* ajusta tamaño */
+  height: auto;   /* mantiene proporción */
+}

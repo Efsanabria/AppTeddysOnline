@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 
-export interface Producto {id: number; nombre:string; precio: number};
+export interface ProductoInt {id: number; nombre:string; precio: number};
 
 @Injectable({
   providedIn: 'root'
 })
-export class Producto {
+export class ProductoServ {
 constructor (private http:HttpClient)  {}
-getProductos(): Observable<Producto[]>{
-  return this.http.get<Producto[]>('assets/products.json')
+getProductos(): Observable<ProductoInt[]>{
+  return this.http.get<ProductoInt[]>('assets/products.json')
 }
 }

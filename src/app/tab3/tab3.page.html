@@ -1,17 +1,35 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Carrito</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+<ion-content>
+  <ion-list *ngIf="items.length; else empty">
+    <ion-item *ngFor="let i of items">
+      <ion-label>
+        <h2>{{ i.nombre }}</h2>
+        <p>{{ i.precio | currency:'COP':'symbol-narrow':'1.0-0' }} ×{{ i.cantidad }}</p>
+      </ion-label>
+      <ion-buttons slot="end">
+        <ion-button (click)="dec(i.id)">-</ion-button>
+        <ion-button color="danger" (click)="remove(i.id)">Quitar</ion-button>
+      </ion-buttons>
+      </ion-item>
+      </ion-list>
+      <ng-template #empty>
+        <ion-text class="ion-padding">Tu carrito está vacío.</ion-text>
+      </ng-template>
+      
+      <ion-card class="ion-margin-top" *ngIf="items.length">
+        <ion-card-content>
+          <div class="ion-padding-vertical">
+            <div>Subtotal: <strong>{{ cart.subtotal() | currency:'COP':'symbolnarrow':'1.0-0' }}</strong></div>
+            <div>Envío: <strong>{{ cart.envio() | currency:'COP':'symbolnarrow':'1.0-0' }}</strong></div>
+            <div>Total: <strong>{{ cart.total() | currency:'COP':'symbolnarrow':'1.0-0' }}</strong></div>
+          </div>
+          
+          <ion-button expand="block" (click)="clear()">Vaciar carrito</ion-button>
+        </ion-card-content>
+      </ion-card>
 </ion-content>

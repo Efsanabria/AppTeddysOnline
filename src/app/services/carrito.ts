@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
 import {BehaviorSubject} from 'rxjs';
 import {Preferences} from '@capacitor/preferences';
-import type {Producto} from './producto';
+import type {ProductoServ, ProductoInt} from './producto';
 
-export interface ItemCarrito {id:number; nombre: string; precio: number; cantidad: number;}
+export interface CarritoInt {id:number; nombre: string; precio: number; cantidad: number;}
 
 @Injectable({
   providedIn: 'root'
 })
-export class Carrito {
+export class CarritoServ {
   private readonly key = 'carrcom';
-  private items$ = new BehaviorSubject<ItemCarrito[]>([]);
+  private items$ = new BehaviorSubject<CarritoInt[]>([]);
 
   constructor(){
     this.load();
@@ -21,7 +21,7 @@ export class Carrito {
 
   async load() {
     const { value } = await Preferences.get({ key: this.key });
-    const parsed: ItemCarrito[] = value ? JSON.parse(value) : [];
+    const parsed: CarritoInt[] = value ? JSON.parse(value) : [];
     this.items$.next(parsed);
   }
 
@@ -30,7 +30,7 @@ export class Carrito {
     JSON.stringify(this.items$.value) });
   } 
 
-  async add(p: Producto) {
+  async add(p: ProductoInt) {
     const items = [...this.items$.value];
     const idx = items.findIndex(i => i.id === p.id);
     if (idx >= 0) items[idx].cantidad += 1; else items.push({ id: p.id, nombre:p.nombre, precio: p.precio, cantidad: 1 });
